@@ -19,4 +19,8 @@
     <string name="keep_awake">Bildschirm eingeschaltet lassen</string>
     <string name="permissions_ready">TouchLock-Berechtigungen erteilt</string>
     <string name="permissions_missing">TouchLock-Berechtigungen fehlen</string>
+    <string name="bubble_samsung_mode">Samsung-Systemschutz über Blase vorbereiten</string>
+    <string name="bubble_samsung_hint">Seitentaste und Lauter-Taste gleichzeitig drücken, sofern dieser Kurzbefehl in der Interaktionssteuerung eingerichtet ist. Danach gesamten Bildschirm auswählen. Zum Beenden denselben Kurzbefehl verwenden.</string>
+    <string name="bubble_samsung_desc">Samsung-Systemschutz vorbereiten</string>
+    <string name="bubble_samsung_explain">Im Samsung-Modus erinnert die Blase an den eingerichteten Systemkurzbefehl und blendet sich aus. Sie aktiviert keine Systemsperre selbst. Nach dem Beenden lässt sich die Blase in TouchLock erneut einschalten.</string>
 </resources>
