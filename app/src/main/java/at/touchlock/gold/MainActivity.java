@@ -19,5 +19,6 @@ public class MainActivity extends Activity {
  android.content.SharedPreferences prefs=getSharedPreferences("protection",MODE_PRIVATE);
  Switch vibration=new Switch(this);vibration.setText(R.string.vibration_enabled);vibration.setChecked(prefs.getBoolean("vibration",true));vibration.setOnCheckedChangeListener((v,checked)->prefs.edit().putBoolean("vibration",checked).apply());l.addView(vibration);
  Switch awake=new Switch(this);awake.setText(R.string.keep_awake);awake.setChecked(prefs.getBoolean("awake",true));awake.setOnCheckedChangeListener((v,checked)->prefs.edit().putBoolean("awake",checked).apply());l.addView(awake);
+ Switch samsung=new Switch(this);samsung.setText(R.string.bubble_samsung_mode);samsung.setChecked(prefs.getBoolean("samsungBubble",false));samsung.setOnCheckedChangeListener((v,checked)->{prefs.edit().putBoolean("samsungBubble",checked).apply();if(checked)new AlertDialog.Builder(this).setTitle(R.string.child_mode).setMessage(R.string.bubble_samsung_explain).setPositiveButton(android.R.string.ok,null).show();});l.addView(samsung);
  }
 }
