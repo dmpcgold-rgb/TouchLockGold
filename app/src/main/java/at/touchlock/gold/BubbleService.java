@@ -46,12 +46,19 @@ public class BubbleService extends Service {
   bubble=new ImageButton(this);
   bubble.setImageResource(android.R.drawable.ic_lock_lock);
   bubble.setColorFilter(Color.BLACK);
-  bubble.setContentDescription(getString(R.string.start_lock));
+  bubble.setContentDescription(getString(getSharedPreferences("protection",MODE_PRIVATE).getBoolean("samsungBubble",false)?R.string.bubble_samsung_desc:R.string.start_lock));
   GradientDrawable bg=new GradientDrawable();bg.setShape(GradientDrawable.OVAL);bg.setColor(0xffe5bd65);bubble.setBackground(bg);
   int size=Math.round(48*getResources().getDisplayMetrics().density);
   WindowManager.LayoutParams p=new WindowManager.LayoutParams(size,size,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
   p.gravity=Gravity.TOP|Gravity.START;p.x=0;p.y=size*3;
-  bubble.setOnClickListener(v->{if(!LockService.active){try{startForegroundService(new Intent(this,LockService.class));}catch(RuntimeException ignored){}}});
+  bubble.setOnClickListener(v->{
+   if(getSharedPreferences("protection",MODE_PRIVATE).getBoolean("samsungBubble",false)){
+    android.widget.Toast.makeText(this,R.string.bubble_samsung_hint,android.widget.Toast.LENGTH_LONG).show();
+    stopSelf();
+    return;
+   }
+   if(!LockService.active){try{startForegroundService(new Intent(this,LockService.class));}catch(RuntimeException ignored){}}
+  });
   bubble.setOnTouchListener(new View.OnTouchListener(){
    float sx,sy;int ox,oy;boolean moved;
    @Override public boolean onTouch(View v,android.view.MotionEvent e){
