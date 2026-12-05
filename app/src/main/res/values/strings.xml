@@ -8,7 +8,7 @@
     <string name="bubble_notification">Tippen, um die Blase zu schließen</string>
     <string name="bubble_start">Schwebende Blase einschalten</string>
     <string name="bubble_stop">Schwebende Blase ausschalten</string>
-    <string name="bubble_help">Die Blase bleibt über WhatsApp und anderen Apps sichtbar. Antippen sperrt den Bildschirm. Die Android-Systemleiste bleibt aus Sicherheitsgründen erreichbar.</string>
+    <string name="bubble_help">Die Blase bleibt über WhatsApp und anderen Apps sichtbar. Antippen sperrt den Bildschirm. Optional schließt der Eingabehilfe-Dienst die Systemleiste automatisch während der Touch-Sperre.</string>
     <string name="bubble_dismiss">×</string>
     <string name="child_mode">Samsung-Kinderschutz</string>
     <string name="child_help">Für Schutz vor Statusleiste und Schnelleinstellungen: Öffne die Samsung-Eingabehilfe, dann Interaktion und Geschicklichkeit und Interaktionssteuerung. Aktiviere den Kurzbefehl und prüfe die Optionen für Navigation und Lautstärketasten. Starte WhatsApp oder das Video und aktiviere die Interaktionssteuerung mit dem dort angezeigten Kurzbefehl. Wähle den gesamten Bildschirm. Prüfe vor der Übergabe an dein Kind, ob die Systemleiste gesperrt ist und du den Modus wieder beenden kannst. TouchLock kann diese Samsung-Funktion nicht selbst einschalten.</string>
@@ -23,4 +23,12 @@
     <string name="bubble_samsung_hint">Seitentaste und Lauter-Taste gleichzeitig drücken, sofern dieser Kurzbefehl in der Interaktionssteuerung eingerichtet ist. Danach gesamten Bildschirm auswählen. Zum Beenden denselben Kurzbefehl verwenden.</string>
     <string name="bubble_samsung_desc">Samsung-Systemschutz vorbereiten</string>
     <string name="bubble_samsung_explain">Im Samsung-Modus erinnert die Blase an den eingerichteten Systemkurzbefehl und blendet sich aus. Sie aktiviert keine Systemsperre selbst. Nach dem Beenden lässt sich die Blase in TouchLock erneut einschalten.</string>
+    <string name="shade_description">Schließt die Android-Benachrichtigungsleiste ausschließlich während einer aktiven TouchLock-Sperre. Liest keine Fensterinhalte und speichert keine Benachrichtigungen.</string>
+    <string name="shade_title">TouchLock Systemleistenschutz</string>
+    <string name="shade_enable">Systemleiste automatisch schließen</string>
+    <string name="shade_setup">Systemleistenschutz einrichten</string>
+    <string name="shade_ready">Systemleistenschutz bereit</string>
+    <string name="shade_missing">Systemleistenschutz: Eingabehilfe nicht verbunden</string>
+    <string name="shade_unsupported">Systemleistenschutz benötigt Android 12 oder neuer</string>
+    <string name="shade_help">Aktiviere unter Installierte Apps den Dienst TouchLock Systemleistenschutz. Er schließt die Systemleiste nur bei aktiver Touch-Sperre. Die Leiste kann kurz sichtbar sein. Entsperren mit drei Fingern oder durch Ausschalten des Bildschirms bleibt möglich.</string>
 </resources>
