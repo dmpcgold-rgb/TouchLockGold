@@ -67,6 +67,16 @@ jobs:
             app/build/reports/lint-results-release.*
             app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
           if-no-files-found: warn
+      - name: Verify direct-download manifest
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$APK" AndroidManifest.xml > "$RUNNER_TEMP/manifest.txt"
+          if grep -Eq 'BIND_ACCESSIBILITY_SERVICE|android.accessibilityservice.AccessibilityService|android.permission.INTERNET' "$RUNNER_TEMP/manifest.txt"; then
+            echo "::error::Unexpected sensitive component or permission in direct-download APK"
+            exit 1
+          fi
       - name: Collect APK
         run: |
           set -euo pipefail
@@ -74,7 +84,7 @@ jobs:
           if [[ -n "${KEYSTORE:-}" ]]; then
             APK=app/build/outputs/apk/release/app-release.apk
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
-            cp "$APK" dist/TouchLockGold-1.1-release.apk
+            cp "$APK" dist/TouchLockGold-1.2-release.apk
           else
             # A one-time key is only for an installable test of the release build.
             # Never expose the private key in artifacts or logs.
@@ -84,8 +94,8 @@ jobs:
             export PASS
             keytool -genkeypair -keystore "$RUNNER_TEMP/touchlock-test.p12" -storetype PKCS12 -storepass:env PASS -keypass:env PASS -alias touchlock-test -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=TouchLock Gold Test"
             "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/touchlock-test.p12" --ks-key-alias touchlock-test --ks-pass env:PASS --key-pass env:PASS --out dist/TouchLockGold-1.1-TEST-SIGNED.apk "$RUNNER_TEMP/aligned.apk"
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/TouchLockGold-1.1-TEST-SIGNED.apk
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/touchlock-test.p12" --ks-key-alias touchlock-test --ks-pass env:PASS --key-pass env:PASS --out dist/TouchLockGold-1.2-TEST-SIGNED.apk "$RUNNER_TEMP/aligned.apk"
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/TouchLockGold-1.2-TEST-SIGNED.apk
             echo "::warning::Installable test-signed release build; future updates require a permanent signing key and uninstalling this test build."
             unset PASS
           fi
