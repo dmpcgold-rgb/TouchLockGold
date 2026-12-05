@@ -15,11 +15,12 @@ public class LockService extends Service {
  startForeground(1,n);
  if(!Settings.canDrawOverlays(this)||(Build.VERSION.SDK_INT>=33 && !nm.areNotificationsEnabled())){stopSelf();return START_NOT_STICKY;}
  wm=getSystemService(WindowManager.class);overlay=new View(this);overlay.setBackgroundColor(0x00000000);
+ // Gesture-only overlay; clicks are intentionally consumed rather than forwarded.
  overlay.setOnTouchListener((v,e)->{int a=e.getActionMasked();
  if(a==MotionEvent.ACTION_POINTER_DOWN && e.getPointerCount()==3&&!holding){
  holding=true; for(int j=0;j<3;j++){ids[j]=e.getPointerId(j);xs[j]=e.getX(j);ys[j]=e.getY(j);} h.postDelayed(unlock,3000);
  }else if(a==MotionEvent.ACTION_POINTER_UP||a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_CANCEL||e.getPointerCount()>3){cancelHold();}
- else if(a==MotionEvent.ACTION_MOVE&&holding){float limit=18*getResources().getDisplayMetrics().density; for(int j=0;j<3;j++){int k=e.findPointerIndex(ids[j]);if(k<0||Math.hypot(e.getX(k)-xs[j],e.getY(k)-ys[j])>limit){cancelHold();break;}}} return true;});
+ else if(a==MotionEvent.ACTION_MOVE&&holding){float limit=18*getResources().getDisplayMetrics().density; for(int j=0;j<3;j++){int k=e.findPointerIndex(ids[j]);if(k<0||Math.hypot(e.getX(k)-xs[j],e.getY(k)-ys[j])>limit){cancelHold();break;}}} if(a==MotionEvent.ACTION_UP)v.performClick(); return true;});
  WindowManager.LayoutParams p=new WindowManager.LayoutParams(-1,-1,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);p.gravity=Gravity.TOP|Gravity.START;
  try{wm.addView(overlay,p);active=true; refreshTile(); if(Build.VERSION.SDK_INT>=33)registerReceiver(screen,new IntentFilter(Intent.ACTION_SCREEN_OFF),Context.RECEIVER_NOT_EXPORTED);else registerReceiver(screen,new IntentFilter(Intent.ACTION_SCREEN_OFF));registered=true;}catch(RuntimeException ex){stopSelf();}
  return START_NOT_STICKY;}
