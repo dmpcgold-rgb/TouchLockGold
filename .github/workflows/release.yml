@@ -49,7 +49,24 @@ jobs:
             chmod 600 "$RUNNER_TEMP/touchlock.jks"
             echo "KEYSTORE=$RUNNER_TEMP/touchlock.jks" >> "$GITHUB_ENV"
           fi
-      - run: gradle lintRelease assembleRelease
+      - name: Lint and release build
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon lintRelease assembleRelease
+          result=$?
+          report=app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
+          if [[ -f "$report" ]]; then cat "$report"; fi
+          exit "$result"
+      - name: Preserve lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports
+          path: |
+            app/build/reports/lint-results-release.*
+            app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
+          if-no-files-found: warn
       - name: Collect APK
         run: |
           set -euo pipefail
