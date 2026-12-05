@@ -8,5 +8,8 @@ public class MainActivity extends Activity {
  Button p=new Button(this);p.setText(R.string.permission);p.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName()))));l.addView(p);
  Button s=new Button(this);s.setText(R.string.start_lock);s.setOnClickListener(v->{if(!Settings.canDrawOverlays(this)){p.performClick();return;} if(Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=android.content.pm.PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},1);return;} startForegroundService(new Intent(this,LockService.class));moveTaskToBack(true);});l.addView(s);
  Button stop=new Button(this);stop.setText(R.string.stop_lock);stop.setOnClickListener(v->stopService(new Intent(this,LockService.class)));l.addView(stop);
+ TextView help=new TextView(this);help.setText(R.string.bubble_help);l.addView(help);
+ Button bubble=new Button(this);bubble.setText(R.string.bubble_start);bubble.setOnClickListener(v->{if(!Settings.canDrawOverlays(this)){p.performClick();return;} if(Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=android.content.pm.PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},1);return;}startForegroundService(new Intent(this,BubbleService.class));moveTaskToBack(true);});l.addView(bubble);
+ Button endBubble=new Button(this);endBubble.setText(R.string.bubble_stop);endBubble.setOnClickListener(v->stopService(new Intent(this,BubbleService.class)));l.addView(endBubble);
  }
 }
