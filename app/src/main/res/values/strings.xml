@@ -9,4 +9,5 @@
     <string name="bubble_start">Schwebende Blase einschalten</string>
     <string name="bubble_stop">Schwebende Blase ausschalten</string>
     <string name="bubble_help">Die Blase bleibt über WhatsApp und anderen Apps sichtbar. Antippen sperrt den Bildschirm. Die Android-Systemleiste bleibt aus Sicherheitsgründen erreichbar.</string>
+    <string name="bubble_dismiss">×</string>
 </resources>
