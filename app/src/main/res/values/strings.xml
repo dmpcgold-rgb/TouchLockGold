@@ -4,4 +4,9 @@
     <string name="start_lock">Touch-Sperre starten</string>
     <string name="stop_lock">Sperre beenden</string>
     <string name="instructions">\nVideos und Videoanrufe ohne versehentliche Berührungen.\n\nEntsperren: drei Finger gleichzeitig 3 Sekunden auf dem Bildschirm halten. Alternativ über die Benachrichtigung oder die Ein/Aus-Taste (Bildschirm ausschalten).\n\nFür andere Apps: TouchLock Gold zu den Schnelleinstellungen hinzufügen. Systemgesten können weiterhin verfügbar sein.\n</string>
+    <string name="bubble_title">TouchLock Blase</string>
+    <string name="bubble_notification">Tippen, um die Blase zu schließen</string>
+    <string name="bubble_start">Schwebende Blase einschalten</string>
+    <string name="bubble_stop">Schwebende Blase ausschalten</string>
+    <string name="bubble_help">Die Blase bleibt über WhatsApp und anderen Apps sichtbar. Antippen sperrt den Bildschirm. Die Android-Systemleiste bleibt aus Sicherheitsgründen erreichbar.</string>
 </resources>
