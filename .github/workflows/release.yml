@@ -76,8 +76,18 @@ jobs:
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
             cp "$APK" dist/TouchLockGold-1.1-release.apk
           else
-            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/TouchLockGold-1.1-UNSIGNED.apk
-            echo "::warning::APK is unsigned and cannot be installed; configure signing secrets."
+            # A one-time key is only for an installable test of the release build.
+            # Never expose the private key in artifacts or logs.
+            set +x
+            PASS="$(openssl rand -hex 32)"
+            echo "::add-mask::$PASS"
+            export PASS
+            keytool -genkeypair -keystore "$RUNNER_TEMP/touchlock-test.p12" -storetype PKCS12 -storepass:env PASS -keypass:env PASS -alias touchlock-test -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=TouchLock Gold Test"
+            "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/touchlock-test.p12" --ks-key-alias touchlock-test --ks-pass env:PASS --key-pass env:PASS --out dist/TouchLockGold-1.1-TEST-SIGNED.apk "$RUNNER_TEMP/aligned.apk"
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/TouchLockGold-1.1-TEST-SIGNED.apk
+            echo "::warning::Installable test-signed release build; future updates require a permanent signing key and uninstalling this test build."
+            unset PASS
           fi
           cd dist && sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
@@ -85,4 +95,4 @@ jobs:
           name: TouchLockGold-release
           path: dist/
       - if: always()
-        run: rm -f "$RUNNER_TEMP/touchlock.jks"
+        run: rm -f "$RUNNER_TEMP/touchlock.jks" "$RUNNER_TEMP/touchlock-test.p12" "$RUNNER_TEMP/aligned.apk"
