@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TouchLock Gold</string>
+    <string name="permission">Berechtigung erteilen</string>
+    <string name="start_lock">Touch-Sperre starten</string>
+    <string name="stop_lock">Sperre beenden</string>
+    <string name="instructions">\nVideos und Videoanrufe ohne versehentliche Berührungen.\n\nEntsperren: drei Finger gleichzeitig 3 Sekunden auf dem Bildschirm halten. Alternativ über die Benachrichtigung oder die Ein/Aus-Taste (Bildschirm ausschalten).\n\nFür andere Apps: TouchLock Gold zu den Schnelleinstellungen hinzufügen. Systemgesten können weiterhin verfügbar sein.\n</string>
+</resources>
