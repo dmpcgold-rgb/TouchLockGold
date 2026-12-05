@@ -10,4 +10,13 @@
     <string name="bubble_stop">Schwebende Blase ausschalten</string>
     <string name="bubble_help">Die Blase bleibt über WhatsApp und anderen Apps sichtbar. Antippen sperrt den Bildschirm. Die Android-Systemleiste bleibt aus Sicherheitsgründen erreichbar.</string>
     <string name="bubble_dismiss">×</string>
+    <string name="child_mode">Samsung-Kinderschutz</string>
+    <string name="child_help">Für Schutz vor Statusleiste und Schnelleinstellungen: Öffne die Samsung-Eingabehilfe, dann Interaktion und Geschicklichkeit und Interaktionssteuerung. Aktiviere den Kurzbefehl und prüfe die Optionen für Navigation und Lautstärketasten. Starte WhatsApp oder das Video und aktiviere die Interaktionssteuerung mit dem dort angezeigten Kurzbefehl. Wähle den gesamten Bildschirm. Prüfe vor der Übergabe an dein Kind, ob die Systemleiste gesperrt ist und du den Modus wieder beenden kannst. TouchLock kann diese Samsung-Funktion nicht selbst einschalten.</string>
+    <string name="open_accessibility">Samsung-Eingabehilfe öffnen</string>
+    <string name="child_prepare">Overlays beenden und Einrichtung öffnen</string>
+    <string name="close">Schließen</string>
+    <string name="vibration_enabled">Vibration bei Sperren und Entsperren</string>
+    <string name="keep_awake">Bildschirm eingeschaltet lassen</string>
+    <string name="permissions_ready">TouchLock-Berechtigungen erteilt</string>
+    <string name="permissions_missing">TouchLock-Berechtigungen fehlen</string>
 </resources>
